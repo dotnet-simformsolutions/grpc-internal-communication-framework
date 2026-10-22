@@ -1,0 +1,63 @@
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.exe
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.deps.json
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.runtimeconfig.json
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.pdb
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Google.Protobuf.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Core.Api.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Net.Client.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Net.Common.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.csproj.AssemblyReference.cache
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.AssemblyInfoInputs.cache
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.AssemblyInfo.cs
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.csproj.CoreCompileInputs.cache
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderSer.24A1AB83.Up2Date
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\refint\OrderService.Client.dll
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.pdb
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.genruntimeconfig.cache
+C:\Users\jay\Downloads\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\ref\OrderService.Client.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.exe
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.deps.json
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.runtimeconfig.json
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.pdb
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Google.Protobuf.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Core.Api.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Net.Client.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Net.Common.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.csproj.AssemblyReference.cache
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.AssemblyInfoInputs.cache
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.AssemblyInfo.cs
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.csproj.CoreCompileInputs.cache
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderSer.24A1AB83.Up2Date
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\refint\OrderService.Client.dll
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.pdb
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.genruntimeconfig.cache
+C:\Users\Jay.Parikh\source\repos\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\ref\OrderService.Client.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.exe
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.deps.json
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.runtimeconfig.json
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\OrderService.Client.pdb
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Google.Protobuf.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Core.Api.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Net.Client.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Grpc.Net.Common.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.csproj.AssemblyReference.cache
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.AssemblyInfoInputs.cache
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.AssemblyInfo.cs
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.csproj.CoreCompileInputs.cache
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderSer.24A1AB83.Up2Date
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\refint\OrderService.Client.dll
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.pdb
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\OrderService.Client.genruntimeconfig.cache
+C:\Users\jay\Downloads\New folder\GrpcPOC\GrpcPOC\GrpcOrderProcessingPOC\OrderService.Client\obj\Debug\net10.0\ref\OrderService.Client.dll

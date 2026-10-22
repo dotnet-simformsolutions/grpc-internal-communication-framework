@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package order.v1;
+
+import "common.proto";
+
+option csharp_namespace = "GrpcOrderProcessingPOC.Order.V1";
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (CreateOrderResponse);
+  rpc StreamOrderStatus (StreamOrderStatusRequest) returns (stream OrderStatusUpdate);
+  rpc UploadOrderItems (stream OrderItem) returns (UploadOrderItemsResponse);
+}
+
+message OrderItem {
+  string sku = 1;
+  int32 quantity = 2;
+  common.v1.Money unit_price = 3;
+}
+
+message CreateOrderRequest {
+  string customer_id = 1;
+  repeated OrderItem items = 2;
+  common.v1.Address shipping_address = 3;
+}
+
+message CreateOrderResponse {
+  string order_id = 1;
+  OrderStatus status = 2;
+}
+
+message StreamOrderStatusRequest {
+  string order_id = 1;
+}
+
+message OrderStatusUpdate {
+  string order_id = 1;
+  OrderStatus status = 2;
+  string message = 3;
+}
+
+message UploadOrderItemsResponse {
+  int32 items_received = 1;
+  common.v1.Money running_total = 2;
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_PENDING = 1;
+  ORDER_STATUS_CONFIRMED = 2;
+  ORDER_STATUS_SHIPPED = 3;
+  ORDER_STATUS_CANCELLED = 4;
+}

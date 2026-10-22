@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "OrderService.Client\\OrderService.Client.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "OrderService.Server\\OrderService.Server.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "gRPC Order Processing POC",
+    "description": "gRPC requests for the Order Processing reference POC. Requires Postman v10+ with gRPC support. Point each request at localhost:5001 (server reflection enabled in Development).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Inventory.CheckStock (Unary)",
+      "request": {
+        "method": "GRPC",
+        "url": {
+          "raw": "localhost:5001/inventory.v1.InventoryService/CheckStock",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["inventory.v1.InventoryService", "CheckStock"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"SKU-001\",\n  \"quantity\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "Order.CreateOrder (Unary)",
+      "request": {
+        "method": "GRPC",
+        "url": {
+          "raw": "localhost:5001/order.v1.OrderService/CreateOrder",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["order.v1.OrderService", "CreateOrder"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": \"CUST-123\",\n  \"items\": [\n    { \"sku\": \"SKU-001\", \"quantity\": 2, \"unit_price\": { \"currency_code\": \"USD\", \"units\": 10 } }\n  ],\n  \"shipping_address\": {\n    \"line1\": \"123 Main St\",\n    \"city\": \"Seattle\",\n    \"state\": \"WA\",\n    \"postal_code\": \"98101\",\n    \"country_code\": \"US\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Order.StreamOrderStatus (Server Streaming)",
+      "request": {
+        "method": "GRPC",
+        "url": {
+          "raw": "localhost:5001/order.v1.OrderService/StreamOrderStatus",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["order.v1.OrderService", "StreamOrderStatus"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"order_id\": \"REPLACE-WITH-ORDER-ID-FROM-CREATEORDER\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Order.UploadOrderItems (Client Streaming)",
+      "request": {
+        "method": "GRPC",
+        "url": {
+          "raw": "localhost:5001/order.v1.OrderService/UploadOrderItems",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["order.v1.OrderService", "UploadOrderItems"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"SKU-001\",\n  \"quantity\": 2,\n  \"unit_price\": { \"currency_code\": \"USD\", \"units\": 10 }\n}"
+        },
+        "description": "In Postman's gRPC UI, use 'Add message' to stream multiple messages before clicking 'Send and Complete'."
+      }
+    },
+    {
+      "name": "Inventory.ReserveStock (Bidi Streaming)",
+      "request": {
+        "method": "GRPC",
+        "url": {
+          "raw": "localhost:5001/inventory.v1.InventoryService/ReserveStock",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["inventory.v1.InventoryService", "ReserveStock"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"SKU-001\",\n  \"requested_quantity\": 10\n}"
+        },
+        "description": "In Postman's gRPC UI, send multiple messages over the same connection and observe streamed responses."
+      }
+    }
+  ]
+}

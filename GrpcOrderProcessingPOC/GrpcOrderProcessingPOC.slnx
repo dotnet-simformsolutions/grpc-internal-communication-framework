@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OrderService.Client/OrderService.Client.csproj" />
+  <Project Path="OrderService.Server/OrderService.Server.csproj" />
+</Solution>

@@ -1,0 +1,9 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\OrderService.Client",
+    "\\OrderService.Server"
+  ],
+  "SelectedNode": "\\GrpcOrderProcessingPOC.slnx",
+  "PreviewInSolutionExplorer": false
+}

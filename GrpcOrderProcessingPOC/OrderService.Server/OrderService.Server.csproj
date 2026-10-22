@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.84.0" />
+    <PackageReference Include="Grpc.AspNetCore.HealthChecks" Version="2.84.0" />
+    <PackageReference Include="Grpc.AspNetCore.Server.Reflection" Version="2.84.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="..\Protos\common.proto" GrpcServices="None" ProtoRoot="..\Protos" />
+    <Protobuf Include="..\Protos\order.proto" GrpcServices="Server" ProtoRoot="..\Protos" />
+    <Protobuf Include="..\Protos\inventory.proto" GrpcServices="Server" ProtoRoot="..\Protos" />
+  </ItemGroup>
+
+</Project>

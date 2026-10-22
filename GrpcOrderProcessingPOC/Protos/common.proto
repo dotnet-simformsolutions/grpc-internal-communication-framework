@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package common.v1;
+
+option csharp_namespace = "GrpcOrderProcessingPOC.Common.V1";
+
+message Money {
+  string currency_code = 1;
+  int64 units = 2;
+  int32 nanos = 3;
+}
+
+message Address {
+  string line1 = 1;
+  string line2 = 2;
+  string city = 3;
+  string state = 4;
+  string postal_code = 5;
+  string country_code = 6;
+}

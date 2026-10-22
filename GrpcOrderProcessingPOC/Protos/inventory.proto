@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package inventory.v1;
+
+option csharp_namespace = "GrpcOrderProcessingPOC.Inventory.V1";
+
+service InventoryService {
+  rpc CheckStock (CheckStockRequest) returns (CheckStockResponse);
+  rpc ReserveStock (stream ReserveStockRequest) returns (stream ReserveStockResponse);
+}
+
+message CheckStockRequest {
+  string sku = 1;
+  int32 quantity = 2;
+}
+
+message CheckStockResponse {
+  bool in_stock = 1;
+  int32 available_quantity = 2;
+}
+
+message ReserveStockRequest {
+  string sku = 1;
+  int32 requested_quantity = 2;
+}
+
+message ReserveStockResponse {
+  string sku = 1;
+  int32 reserved_quantity = 2;
+  bool fully_reserved = 3;
+}
