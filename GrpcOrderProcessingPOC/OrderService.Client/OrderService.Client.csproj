@@ -8,9 +8,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Grpc.Net.Client" Version="2.66.0" />
-		<PackageReference Include="Google.Protobuf" Version="3.28.2" />
-		<PackageReference Include="Grpc.Tools" Version="2.66.0" PrivateAssets="All" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
+		<PackageReference Include="Google.Protobuf" Version="3.36.2" />
+		<PackageReference Include="Grpc.Tools" Version="2.85.0" PrivateAssets="All" />
+		<PackageReference Include="OpenTelemetry" Version="1.21.0" />
+		<PackageReference Include="OpenTelemetry.Exporter.Console" Version="1.21.0" />
+		<PackageReference Include="OpenTelemetry.Instrumentation.GrpcNetClient" Version="1.21.0-beta.1" />
 	</ItemGroup>
 
 	<ItemGroup>

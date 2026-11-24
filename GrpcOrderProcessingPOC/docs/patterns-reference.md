@@ -20,6 +20,8 @@ interceptors, retries, health checks, and reflection.
 | Bidi streaming | `OrderService.Server/Services/InventoryGrpcService.cs` (`ReserveStock`) + `OrderService.Client/GrpcClientExamples/BidiStreamingExample.cs` |
 | Streaming patterns overview | [`.ai/skills/grpc-streaming-rpc.md`](../.ai/skills/grpc-streaming-rpc.md) |
 | Cross-cutting concerns (logging, error handling) | `OrderService.Server/Interceptors/` + [`.ai/skills/grpc-interceptors.md`](../.ai/skills/grpc-interceptors.md) |
+| Authentication as an interceptor (opt-in) | `OrderService.Server/Interceptors/ApiKeyAuthInterceptor.cs` + `OrderService.Client/GrpcClientExamples/AuthenticatedCallExample.cs` + [`.ai/skills/grpc-auth-interceptor.md`](../.ai/skills/grpc-auth-interceptor.md) |
+| Distributed tracing / observability | `OrderService.Server/Program.cs` + `OrderService.Client/Program.cs` + [`observability.md`](observability.md) + [`.ai/skills/grpc-observability.md`](../.ai/skills/grpc-observability.md) |
 | Retry/resilience config | [`retry-resilience.md`](retry-resilience.md) + [`.ai/skills/grpc-retry-resilience.md`](../.ai/skills/grpc-retry-resilience.md) |
 | Contract evolution rules | [`versioning-guide.md`](versioning-guide.md) |
 
@@ -31,10 +33,33 @@ A Postman collection demonstrating all RPCs (unary, server streaming, client
 streaming, bidi streaming) is available in
 `postman/GrpcOrderProcessingPOC.postman_collection.json`. Postman supports
 gRPC requests natively (v9+) — import the collection and point it at
-`localhost:5000` (or the port shown when the server starts).
+`localhost:7064` (the `https` profile in
+`OrderService.Server/Properties/launchSettings.json`, or the port shown when
+the server starts).
 
 > **Keeping this in sync:** when adding a new RPC, update this Postman
 > collection and this table in the same change.
+
+## Guardrails not demonstrated in this POC
+
+This reference intentionally keeps the happy-path patterns front and center,
+but a few production hardening concerns are **not** wired up here and teams
+copying this POC should add them before going to production:
+
+- **Message size limits** — neither the server (`MaxReceiveMessageSize` /
+  `MaxSendMessageSize` on `AddGrpc()`) nor the client
+  (`GrpcChannelOptions.MaxReceiveMessageSize`) configure explicit caps, so
+  both sides fall back to the gRPC defaults (4 MiB receive on the server).
+  Set explicit limits sized to your largest expected payload so an
+  unexpectedly large request/response fails fast instead of silently
+  consuming memory.
+- **Rate limiting / quota** — there's no ASP.NET Core rate limiting
+  middleware or per-client quota in front of the services, so a
+  misbehaving or abusive caller can call any RPC (including
+  `UploadOrderItems`'s unbounded client stream) without restriction. Add
+  [ASP.NET Core rate limiting](https://learn.microsoft.com/aspnet/core/performance/rate-limiting)
+  or an API gateway policy in front of the gRPC endpoints for a
+  production deployment.
 
 ## AI assistant context
 
