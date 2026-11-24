@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "gRPC Order Processing POC",
-    "description": "gRPC requests for the Order Processing reference POC. Requires Postman v10+ with gRPC support. Point each request at localhost:5001 (server reflection enabled in Development).",
+    "description": "gRPC requests for the Order Processing reference POC. Requires Postman v10+ with gRPC support. Point each request at localhost:7064 (the https profile in launchSettings.json; server reflection enabled in Development).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -10,9 +10,9 @@
       "request": {
         "method": "GRPC",
         "url": {
-          "raw": "localhost:5001/inventory.v1.InventoryService/CheckStock",
+          "raw": "localhost:7064/inventory.v1.InventoryService/CheckStock",
           "host": ["localhost"],
-          "port": "5001",
+          "port": "7064",
           "path": ["inventory.v1.InventoryService", "CheckStock"]
         },
         "body": {
@@ -26,9 +26,9 @@
       "request": {
         "method": "GRPC",
         "url": {
-          "raw": "localhost:5001/order.v1.OrderService/CreateOrder",
+          "raw": "localhost:7064/order.v1.OrderService/CreateOrder",
           "host": ["localhost"],
-          "port": "5001",
+          "port": "7064",
           "path": ["order.v1.OrderService", "CreateOrder"]
         },
         "body": {
@@ -42,9 +42,9 @@
       "request": {
         "method": "GRPC",
         "url": {
-          "raw": "localhost:5001/order.v1.OrderService/StreamOrderStatus",
+          "raw": "localhost:7064/order.v1.OrderService/StreamOrderStatus",
           "host": ["localhost"],
-          "port": "5001",
+          "port": "7064",
           "path": ["order.v1.OrderService", "StreamOrderStatus"]
         },
         "body": {
@@ -58,9 +58,9 @@
       "request": {
         "method": "GRPC",
         "url": {
-          "raw": "localhost:5001/order.v1.OrderService/UploadOrderItems",
+          "raw": "localhost:7064/order.v1.OrderService/UploadOrderItems",
           "host": ["localhost"],
-          "port": "5001",
+          "port": "7064",
           "path": ["order.v1.OrderService", "UploadOrderItems"]
         },
         "body": {
@@ -71,13 +71,37 @@
       }
     },
     {
+      "name": "Inventory.CheckStock (Authenticated, Unary)",
+      "request": {
+        "method": "GRPC",
+        "url": {
+          "raw": "localhost:7064/inventory.v1.InventoryService/CheckStock",
+          "host": ["localhost"],
+          "port": "7064",
+          "path": ["inventory.v1.InventoryService", "CheckStock"]
+        },
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "demo-key",
+            "description": "Only enforced when the server has Auth:ApiKey configured (see ApiKeyAuthInterceptor); omitted/mismatched values are rejected with Unauthenticated once enabled. Replace 'demo-key' with the configured value."
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"SKU-001\",\n  \"quantity\": 10\n}"
+        },
+        "description": "Same RPC as 'Inventory.CheckStock (Unary)' but demonstrates attaching the x-api-key metadata header that ApiKeyAuthInterceptor validates when Auth:ApiKey is set (see OrderService.Client/GrpcClientExamples/AuthenticatedCallExample.cs)."
+      }
+    },
+    {
       "name": "Inventory.ReserveStock (Bidi Streaming)",
       "request": {
         "method": "GRPC",
         "url": {
-          "raw": "localhost:5001/inventory.v1.InventoryService/ReserveStock",
+          "raw": "localhost:7064/inventory.v1.InventoryService/ReserveStock",
           "host": ["localhost"],
-          "port": "5001",
+          "port": "7064",
           "path": ["inventory.v1.InventoryService", "ReserveStock"]
         },
         "body": {

@@ -29,5 +29,8 @@ packages/
 project.lock.json
 project.fragment.lock.json
 
+# Editor/tool backup files (e.g. stray *.csproj.Backup.tmp left by some editors' safe-save)
+*.Backup.tmp
+
 # Generated review artifacts
 review/*.html

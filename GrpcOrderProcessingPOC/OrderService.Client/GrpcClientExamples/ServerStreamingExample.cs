@@ -15,7 +15,9 @@ public static class ServerStreamingExample
         using var channel = GrpcChannel.ForAddress(serverAddress);
         var client = new OrderService.OrderServiceClient(channel);
 
-        using var call = client.StreamOrderStatus(new StreamOrderStatusRequest { OrderId = orderId });
+        using var call = client.StreamOrderStatus(
+            new StreamOrderStatusRequest { OrderId = orderId },
+            deadline: DateTime.UtcNow.AddSeconds(10));
 
         await foreach (var update in call.ResponseStream.ReadAllAsync())
         {

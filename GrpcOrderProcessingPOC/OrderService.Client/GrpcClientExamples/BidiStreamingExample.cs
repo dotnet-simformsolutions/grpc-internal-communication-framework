@@ -15,7 +15,7 @@ public static class BidiStreamingExample
         using var channel = GrpcChannel.ForAddress(serverAddress);
         var client = new InventoryService.InventoryServiceClient(channel);
 
-        using var call = client.ReserveStock();
+        using var call = client.ReserveStock(deadline: DateTime.UtcNow.AddSeconds(10));
 
         var readTask = Task.Run(async () =>
         {

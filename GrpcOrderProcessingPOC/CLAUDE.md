@@ -8,7 +8,8 @@ teams can copy when implementing gRPC in their own microservices.
 - `Protos/` — contract definitions (source of truth)
 - `OrderService.Server/` — server-side implementation examples
 - `OrderService.Client/` — client-side usage examples
-- `docs/` — guides on versioning, resilience, and streaming patterns
+- `docs/` — guides on versioning, resilience, observability, and streaming
+  patterns
 - `postman/` — Postman collection to exercise all RPCs without writing code
 - `.ai/skills/` — reusable patterns described for AI coding assistants
 

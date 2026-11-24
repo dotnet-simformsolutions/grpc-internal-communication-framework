@@ -14,7 +14,7 @@ public static class ClientStreamingExample
         using var channel = GrpcChannel.ForAddress(serverAddress);
         var client = new OrderService.OrderServiceClient(channel);
 
-        using var call = client.UploadOrderItems();
+        using var call = client.UploadOrderItems(deadline: DateTime.UtcNow.AddSeconds(10));
 
         var items = new[]
         {
