@@ -27,11 +27,20 @@ builder.Services.AddGrpcHealthChecks()
 // request flow (ASP.NET Core request -> gRPC method) without standing up a real
 // backend such as Jaeger or an OTLP collector. Swap AddConsoleExporter() for
 // AddOtlpExporter() to ship spans to a real collector — see docs/observability.md.
+// Set Observability:ConsoleExporter=false (or env var Observability__ConsoleExporter=false)
+// to silence the per-call trace dump, e.g. for a clean demo recording.
+var enableConsoleTracing = builder.Configuration.GetValue("Observability:ConsoleExporter", defaultValue: true);
+
 builder.Services.AddOpenTelemetry()
     .ConfigureResource(resource => resource.AddService(serviceName: "OrderService.Server"))
-    .WithTracing(tracing => tracing
-        .AddAspNetCoreInstrumentation()
-        .AddConsoleExporter());
+    .WithTracing(tracing =>
+    {
+        tracing.AddAspNetCoreInstrumentation();
+        if (enableConsoleTracing)
+        {
+            tracing.AddConsoleExporter();
+        }
+    });
 
 builder.Services.AddSingleton<IOrderIdempotencyStore, InMemoryOrderIdempotencyStore>();
 builder.Services.AddSingleton<IInventoryStore, InMemoryInventoryStore>();

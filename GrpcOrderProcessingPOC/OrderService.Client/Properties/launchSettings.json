@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "OrderService.Client": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "Observability__ConsoleExporter": "false"
+      }
+    },
+    "OrderService.Client (with tracing)": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "Observability__ConsoleExporter": "true"
+      }
+    }
+  }
+}

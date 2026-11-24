@@ -60,6 +60,13 @@ copying this POC should add them before going to production:
   [ASP.NET Core rate limiting](https://learn.microsoft.com/aspnet/core/performance/rate-limiting)
   or an API gateway policy in front of the gRPC endpoints for a
   production deployment.
+- **`shipping_address` is unvalidated** — `CreateOrderRequest.shipping_address`
+  (`common.v1.Address`) is accepted and stored as-is; the server does not
+  require any subfield (e.g. `line1`, `country_code`) to be present, nor
+  does it validate format (e.g. postal code shape per country). Teams
+  copying this pattern should add explicit required-field/format
+  validation for `Address` (likely country-aware) before relying on it in
+  production.
 
 ## AI assistant context
 

@@ -8,11 +8,24 @@ using OpenTelemetry.Trace;
 // Program.cs. Swap AddConsoleExporter() for AddOtlpExporter() to ship spans to a
 // real collector — see docs/observability.md. Disposed at the end of Main so
 // buffered spans are flushed before the process exits.
-using var tracerProvider = Sdk.CreateTracerProviderBuilder()
+// Set env var Observability__ConsoleExporter=false to silence the per-call trace
+// dump (mirrors the server-side Observability:ConsoleExporter setting), e.g. for
+// a clean demo recording.
+var enableConsoleTracing = !string.Equals(
+    Environment.GetEnvironmentVariable("Observability__ConsoleExporter"),
+    "false",
+    StringComparison.OrdinalIgnoreCase);
+
+var tracerProviderBuilder = Sdk.CreateTracerProviderBuilder()
     .ConfigureResource(resource => resource.AddService(serviceName: "OrderService.Client"))
-    .AddGrpcClientInstrumentation()
-    .AddConsoleExporter()
-    .Build();
+    .AddGrpcClientInstrumentation();
+
+if (enableConsoleTracing)
+{
+    tracerProviderBuilder.AddConsoleExporter();
+}
+
+using var tracerProvider = tracerProviderBuilder.Build();
 
 // Configurable so the client can target any running server instance:
 // dotnet run -- https://my-host:7064   OR   set GRPC_ORDER_SERVER_ADDRESS

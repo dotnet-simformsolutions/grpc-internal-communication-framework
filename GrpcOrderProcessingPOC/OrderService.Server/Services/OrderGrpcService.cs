@@ -66,9 +66,28 @@ public class OrderGrpcService : OrderService.OrderServiceBase
             throw new ArgumentException($"unit_price is required for sku '{item.Sku}'.");
         }
 
+        ValidateMoney(item.UnitPrice, item.Sku);
+
         if (item.Quantity <= 0)
         {
             throw new ArgumentException($"quantity must be > 0 for sku '{item.Sku}'.");
+        }
+    }
+
+    // A unit_price is a charge, so both components must be non-negative, and
+    // nanos (fractional units) must stay within +/-1 unit as required by the
+    // Money contract, or malformed/negative prices would be silently accepted
+    // instead of rejected at the API boundary.
+    private static void ValidateMoney(Common.V1.Money money, string sku)
+    {
+        if (money.Units < 0 || money.Nanos < 0)
+        {
+            throw new ArgumentException($"unit_price must not be negative for sku '{sku}'.");
+        }
+
+        if (money.Nanos > 999_999_999)
+        {
+            throw new ArgumentException($"unit_price.nanos must be between 0 and 999999999 for sku '{sku}'.");
         }
     }
 

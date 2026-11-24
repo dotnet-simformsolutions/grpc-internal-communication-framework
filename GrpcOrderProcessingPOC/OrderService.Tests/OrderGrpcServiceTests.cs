@@ -150,6 +150,50 @@ public class OrderGrpcServiceTests
         await Assert.ThrowsAsync<ArgumentException>(() => service.CreateOrder(request, context));
     }
 
+    [Theory]
+    [InlineData(-1, 0)]
+    [InlineData(1, -1)]
+    public async Task CreateOrder_NegativeUnitPrice_ThrowsArgumentException(long units, int nanos)
+    {
+        // ORD-001/ORD-002 regression: a negative unit_price (negative units
+        // or negative nanos) must be rejected at the API boundary instead of
+        // silently accepted.
+        var service = CreateService();
+        var context = FakeServerCallContext.Create();
+        var request = new CreateOrderRequest
+        {
+            CustomerId = "customer-1",
+            Items = { new OrderItem { Sku = "SKU-001", Quantity = 1, UnitPrice = new Money { CurrencyCode = "USD", Units = units, Nanos = nanos } } }
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.CreateOrder(request, context));
+    }
+
+    [Fact]
+    public async Task CreateOrder_UnitPriceNanosOutOfRange_ThrowsArgumentException()
+    {
+        var service = CreateService();
+        var context = FakeServerCallContext.Create();
+        var request = new CreateOrderRequest
+        {
+            CustomerId = "customer-1",
+            Items = { new OrderItem { Sku = "SKU-001", Quantity = 1, UnitPrice = new Money { CurrencyCode = "USD", Units = 1, Nanos = 1_000_000_000 } } }
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.CreateOrder(request, context));
+    }
+
+    [Fact]
+    public async Task UploadOrderItems_NegativeUnitPrice_ThrowsArgumentException()
+    {
+        var service = CreateService();
+        var context = FakeServerCallContext.Create();
+        var requests = new FakeAsyncStreamReader<OrderItem>(
+            new[] { new OrderItem { Sku = "SKU-001", Quantity = 1, UnitPrice = new Money { CurrencyCode = "USD", Units = -1 } } });
+
+        await Assert.ThrowsAsync<ArgumentException>(() => service.UploadOrderItems(requests, context));
+    }
+
     [Fact]
     public async Task UploadOrderItems_MissingUnitPrice_ThrowsArgumentException()
     {

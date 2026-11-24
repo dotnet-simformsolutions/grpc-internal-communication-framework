@@ -34,6 +34,19 @@ machine, trust the local dev certificate first:
 dotnet dev-certs https --trust
 ```
 
+### Recording a demo / reducing console noise
+
+The OpenTelemetry console exporter can print a verbose trace block for every
+RPC call (see [`docs/observability.md`](docs/observability.md)). The default
+launch profiles used above (`https` / `OrderService.Client`, which is what
+F5 in Visual Studio and plain `dotnet run` both use) already silence this
+trace dump, so the commands above give you clean output out of the box. To
+turn the trace dump back on, pick the **"...(with tracing)"** profile for
+each project (Visual Studio debug target dropdown, or
+`--launch-profile "https (with tracing)"` /
+`--launch-profile "OrderService.Client (with tracing)"` on the command
+line) — see `docs/observability.md` for details.
+
 ## Scope and security model
 
 **This is a local demonstration project, not a production service.** By

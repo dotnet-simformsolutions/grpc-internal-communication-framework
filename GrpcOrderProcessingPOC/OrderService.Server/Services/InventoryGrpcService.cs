@@ -20,6 +20,14 @@ public class InventoryGrpcService : InventoryService.InventoryServiceBase
             throw new ArgumentException("quantity must be >= 0.");
         }
 
+        // Matches ReserveStock's error semantics: an unknown SKU is a NOT_FOUND,
+        // not a silent "0 available" answer indistinguishable from a known,
+        // out-of-stock SKU.
+        if (!_store.ContainsSku(request.Sku))
+        {
+            throw new KeyNotFoundException($"Unknown SKU '{request.Sku}'.");
+        }
+
         _store.TryGetQuantity(request.Sku, out var available);
 
         return Task.FromResult(new CheckStockResponse

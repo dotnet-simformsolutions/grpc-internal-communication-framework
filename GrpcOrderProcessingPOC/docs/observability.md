@@ -41,6 +41,36 @@ team's existing tracing backend (Jaeger, Application Insights, etc.). Read
 the collector endpoint from configuration (as above), not a hard-coded URL,
 so each environment can point at its own collector.
 
+## Quiet mode for demo recordings
+
+The per-call console trace dump (`Activity.TraceId`, `SpanId`, tags, etc.) is
+useful for showing the tracing pattern itself, but it's a lot of text to
+scroll past if you're recording a demo of the RPC behavior rather than the
+tracing. **The default `launchSettings.json` profiles for both projects
+(`http`/`https` on the server, `OrderService.Client` on the client) already
+run in quiet mode** — so pressing F5 in Visual Studio, or running
+`dotnet run` with no extra arguments, silences the trace dump automatically.
+
+To see the full trace dump again (e.g. for a dedicated observability segment
+of the recording showing a client/server `TraceId` pair correlate), either:
+
+- In Visual Studio, pick the **"https (with tracing)"** / **"OrderService.Client
+  (with tracing)"** profile from the debug target dropdown for each project
+  before pressing F5, or
+- From the command line:
+
+```powershell
+dotnet run --project OrderService.Server --launch-profile "https (with tracing)"
+dotnet run --project OrderService.Client --launch-profile "OrderService.Client (with tracing)"
+```
+
+Both profile sets set the same `Observability__ConsoleExporter` environment
+variable that the quiet-mode `false` value above also uses — editing or
+adding more profiles in each project's `Properties/launchSettings.json` is
+the reliable way to control this for Visual Studio debug sessions, since
+plain `$env:` variables set in an external terminal do not reach a process
+launched by Visual Studio's debugger.
+
 ## Extending this pattern
 - **Metrics**: add `.WithMetrics(metrics => metrics.AddAspNetCoreInstrumentation()...)`
   following the same `AddOpenTelemetry()` builder shown in

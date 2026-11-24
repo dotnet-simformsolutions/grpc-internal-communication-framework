@@ -21,6 +21,10 @@ message OrderItem {
 message CreateOrderRequest {
   string customer_id = 1;
   repeated OrderItem items = 2;
+  // NOTE: accepted but intentionally not validated by the server (no
+  // required-subfield or format checks) in this reference implementation.
+  // See "Guardrails not demonstrated in this POC" in
+  // docs/patterns-reference.md before copying this pattern as-is.
   common.v1.Address shipping_address = 3;
   // Optional client-generated key (e.g. a GUID) that makes a retried
   // CreateOrder call safe: the server returns the original order instead

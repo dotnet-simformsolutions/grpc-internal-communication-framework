@@ -39,6 +39,20 @@ public class InventoryGrpcServiceTests
     }
 
     [Fact]
+    public async Task CheckStock_UnknownSku_ThrowsKeyNotFoundException()
+    {
+        // ORD-003 regression: CheckStock used to silently return
+        // AvailableQuantity=0/InStock=false for an unknown SKU, which is
+        // indistinguishable from a known, out-of-stock SKU. It must raise
+        // NOT_FOUND, matching ReserveStock's existing behavior.
+        var service = CreateService();
+        var context = FakeServerCallContext.Create();
+
+        await Assert.ThrowsAsync<KeyNotFoundException>(() =>
+            service.CheckStock(new CheckStockRequest { Sku = "SKU-DOES-NOT-EXIST", Quantity = 1 }, context));
+    }
+
+    [Fact]
     public async Task ReserveStock_NonPositiveQuantity_ThrowsArgumentException()
     {
         var service = CreateService();
