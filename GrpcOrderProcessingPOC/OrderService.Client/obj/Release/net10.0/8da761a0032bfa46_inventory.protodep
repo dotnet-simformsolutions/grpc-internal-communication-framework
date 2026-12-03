@@ -1,2 +1,0 @@
-obj\Release\net10.0/Inventory.cs \
-obj\Release\net10.0/InventoryGrpc.cs: ../Protos/inventory.proto
